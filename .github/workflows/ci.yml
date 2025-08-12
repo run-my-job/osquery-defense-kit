@@ -1,10 +1,6 @@
 name: verify
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+on: push
 
 permissions: {}
 
@@ -13,9 +9,10 @@ jobs:
   build:
     permissions:
       contents: read  # for actions/checkout to fetch code
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-      - uses: step-security/harden-runner@63c24ba6bd7ba022e95695ff85de572c04a18142 # v2.7.0
+      - uses: 
+          step-security/harden-runner@63c24ba6bd7ba022e95695ff85de572c04a18142     # v2.7.0
         with:
           egress-policy: audit
 
@@ -29,8 +26,8 @@ jobs:
 
       - name: setup-osquery
         run: |
-         curl -LO https://pkg.osquery.io/deb/osquery_5.11.0-1.linux_amd64.deb
-         sudo dpkg -i osquery_5.11.0-1.linux_amd64.deb
+          curl -LO https://pkg.osquery.io/deb/osquery_5.11.0-1.linux_amd64.deb
+          sudo dpkg -i osquery_5.11.0-1.linux_amd64.deb
 
       - name: verify
         run: make verify-ci
